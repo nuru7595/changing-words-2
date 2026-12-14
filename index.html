@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing of Words — Part 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--paper:#fffdf8;--ink:#1d2330;--mute:#6b7280;--line:#e6dfd0;--vn:#b45309;--an:#0f766e;--na:#9d2f6b;--va:#3b4fd8;--good:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--paper:#1a1f29;--ink:#e8eaf0;--mute:#9aa3b2;--line:#2a3140;--vn:#fbbf24;--an:#2dd4bf;--na:#f472b6;--va:#8b9bff;--good:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:200px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;line-height:1.5}
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+h1,h2,.en,.f,.qq{font-family:'Fraunces',Georgia,serif}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 4px}
+h1{margin:0;font-size:19px}
+.prog{font-size:12px;color:var(--mute);min-width:110px;text-align:right}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--good)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:3px 0;scrollbar-width:none}
+button,select,input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+button{cursor:pointer;white-space:nowrap}
+button.on{background:var(--ink);color:var(--bg)}
+input{width:100%;margin:4px 0}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--paper);padding:2px 9px;border-radius:7px}
+.scroll a.done{opacity:.45;text-decoration:line-through}
+.vn{--c:var(--vn)}.an{--c:var(--an)}.na{--c:var(--na)}.va{--c:var(--va)}
+h2{font-size:21px;color:var(--c);margin:28px 0 0}
+section{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;margin:12px 0;padding:12px}
+section.done{border-top-color:var(--good)}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rn{background:var(--c);color:var(--bg);border-radius:7px;padding:1px 9px;font-weight:600}
+.f{font-size:19px;font-weight:700;color:var(--c);flex:1}
+header small{color:var(--mute)}
+.t{color:var(--mute);font-size:14px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:8px}
+.p{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:7px 9px;cursor:pointer}
+.s{flex:1;min-width:0;overflow-wrap:anywhere}
+.s span{display:block;font-size:14px}
+.s .en{font-size:16px;font-weight:600}
+.b .en{color:var(--c)}
+.s .tip{font-size:12px;color:var(--mute)}
+.arr{color:var(--c);font-weight:700}
+.ok{width:30px;height:30px;padding:0;border-radius:50%;color:transparent;flex:none}
+.p.k{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.p.k .ok{background:var(--good);color:#fff}
+.hide-b .p:not(.rev) .b span,.hide-a .p:not(.rev) .a span,.hide-bn .p:not(.rev) .bn{filter:blur(7px);user-select:none}
+#quiz{max-width:640px;margin:20px auto}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box select,.box>button{width:100%;margin:6px 0;padding:11px}
+.qq{font-size:28px;font-weight:700;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;white-space:normal}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+footer{height:50px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <div class="tb"><h1>Changing of Words 2</h1><div class="prog"><span id="pt"></span> মুখস্থ<div class="bar"><i id="pb"></i></div></div></div>
+ <div class="scroll" id="tabs"></div>
+ <div id="ctl">
+  <div class="scroll" id="modes"><button class="on" data-m="">পড়ো</button><button data-m="hide-b">Answer লুকাও</button><button data-m="hide-a">প্রথম word লুকাও</button><button data-m="hide-bn">বাংলা লুকাও</button></div>
+  <input id="q" type="search" placeholder="word / বাংলা খোঁজো…">
+  <div class="scroll" id="chips"></div>
+ </div>
+</div></div>
+<div class="wrap"><div id="list"></div><div id="quiz" hidden></div><footer></footer></div>
+<script>
+const CAT={vn:['Verb → Noun','V→N'],an:['Adjective → Noun','Adj→N'],na:['Noun → Adjective','N→Adj'],va:['Verb → Adjective','V→Adj']};
+/* [cat,rule,formula,description,"word|বাংলা|new word|বাংলা|tip"] */
+const R=[
+['vn',6,'tain → tention / tenance','Verb-এর শেষে tain থাকলে তার পরিবর্তে tention/tenance যোগ করে noun গঠন করা হয়',`
+maintain|ভরণ-পোষণ করা|maintenance|ভরণ-পোষণ
+detain|আটক করা|detention|আটক
+sustain|সহ্য করা|sustenance|সহ্য
+retain|ধরে রাখা|retention|ধারণ`],
+['vn',7,'ve / it / se / y → al / tal','Verb-এর শেষে ve/it/se/y থাকলে তার পরিবর্তে al/tal যোগ করে noun গঠন করা হয়',`
+refuse|অস্বীকার করা|refusal|অস্বীকৃতি
+propose|প্রস্তাব করা|proposal|প্রস্তাব
+try|চেষ্টা করা|trial|বিচার
+arrive|উপস্থিত হওয়া|arrival|আগমন
+deny|সত্য অস্বীকার করা|denial|সত্য অস্বীকার
+remove|অপসারণ করা|removal|অপসারণ
+approve|অনুমোদন করা|approval|অনুমোদন
+betray|বিশ্বাসঘাতকতা করা|betrayal|বিশ্বাসঘাতকতা`],
+['vn',8,'ume → ption','Verb-এর শেষে ume থাকলে ption যোগ করে noun গঠন করা হয়',`
+presume|অনুমান করা|presumption|অনুমান
+assume|অনুমান করা|assumption|অনুমান
+consume|ভোগ করা|consumption|ভোগ
+resume|পুনরায় শুরু করা|resumption|পুনরায় আরম্ভ`],
+['vn',9,'d → sion / tion','Verb-এর শেষে d থাকলে d-এর পরিবর্তে sion/tion যোগ করে noun গঠন করা হয়',`
+pretend|ভান করা|pretension|ভান
+attend|মনোযোগ দেওয়া|attention|মনোযোগ
+contend|কলহ করা|contention|কলহ
+extend|প্রসারিত করা|extension|প্রসার
+intend|ইচ্ছা করা|intention|সংকল্প
+ascend|উপরে উঠা|ascension|আরোহণ|বইয়ে noun-এর অর্থ দেওয়া নেই`],
+['vn',10,'se / ze → sation','Verb-এর শেষে se/ze থাকলে sation যোগ করে noun গঠন করা হয়',`
+localise|আঞ্চলিকরণ করা|localisation|আঞ্চলিকীকরণ
+characterise|বৈশিষ্ট্য আরোপ করা|characterisation|বৈশিষ্ট্য আরোপ
+civilize|সভ্য করা|civilisation|সভ্যতা
+realise|উপলব্ধি করা|realisation|উপলব্ধি
+nationalise|জাতীয়করণ করা|nationalisation|জাতীয়করণ
+industrialise|শিল্পায়িত করা|industrialisation|শিল্পায়ন
+utilise|ব্যবহার করা|utilisation|ব্যবহার
+visualise|ছবির মতো মনে হওয়া|visualisation|প্রত্যক্ষ দেখা
+legalise|বৈধ করা|legalisation|বৈধকরণ
+popularise|জনপ্রিয় করা|popularisation|জনপ্রিয়`],
+['an',1,'ure → ity / ety','Adjective-এর শেষে ure থাকলে e-এর পরিবর্তে ity/ety যোগ করে noun গঠন করা হয়',`
+obscure|অস্পষ্ট|obscurity|অস্পষ্টতা
+pure|পবিত্র|purity|পবিত্রতা
+sure|নিশ্চিত|surety|নিশ্চয়তা
+mature|পরিপক্ক|maturity|পরিপক্কতা`],
+['an',2,'+ hood / dom','Adjective-এর শেষে hood/dom যোগ করে noun গঠন করা হয়',`
+false|মিথ্যা|falsehood|মিথ্যা কথা
+lively|সতেজ|livelihood|সতেজতা
+martyr|শহিদ|martyrdom|বিসর্জন
+free|স্বাধীন|freedom|স্বাধীনতা
+adult|বয়স্ক|adulthood|পূর্ণবয়স্কতা
+boy|বালক|boyhood|বাল্যজীবন
+child|শিশু|childhood|শৈশব
+king|রাজা|kingdom|রাজ্য
+wise|জ্ঞানী|wisdom|গুণ
+likely|সম্ভব|likelihood|সম্ভাব্যতা`],
+['an',3,'al / el / il / le / ile + ty / ity','Adjective-এর শেষে al/el/il/le/ile ইত্যাদি থাকলে ty বা ity যোগ করে noun গঠন করা হয়',`
+moral|নৈতিক|morality|নৈতিকতা
+brutal|পাশবিক|brutality|পাশবিকতা
+able|সমর্থ|ability|সামর্থ্য
+hostile|শত্রুভাবাপন্ন|hostility|শত্রুভাবাপন্নতা
+simple|সরল|simplicity|সারল্য
+vital|মূল|vitality|মৌলিকত্ব
+mortal|মরণশীল|mortality|মরণশীলতা
+legal|বৈধ|legality|বৈধতা
+casual|আকস্মিক|casuality|আকস্মিকতা|বইয়ে এই বানান; সঠিক শব্দ যাচাই করে নাও
+noble|মহান|nobility|মহত্ত্ব`],
+['an',4,'ar / or + ity','Adjective-এর শেষে ar/or থাকলে শেষে ity যোগ করে noun গঠন করা হয়',`
+regular|নিয়মিত|regularity|নিয়মানুবর্তিতা
+popular|জনপ্রিয়|popularity|জনপ্রিয়তা
+inferior|নিকৃষ্টতর|inferiority|নিকৃষ্টতা
+familiar|পরিচিত|familiarity|পরিচিতি
+superior|শ্রেষ্ঠতর|superiority|শ্রেষ্ঠত্ব
+senior|বয়োজ্যেষ্ঠ|seniority|বয়োজ্যেষ্ঠতা
+clear|পরিষ্কার|clarity|পরিচ্ছন্নতা
+prior|পূর্ববর্তী|priority|পূর্ববর্তিতা
+junior|বয়ঃকনিষ্ঠ|juniority|বয়ঃকনিষ্ঠতা
+minor|সামান্য|minority|নাবালকত্ব`],
+['an',5,'te / t → cy','Adjective-এর শেষে ate/at/te/et থাকলে te বা t-এর জায়গায় cy যোগ করে noun গঠন করা হয়',`
+intricate|জটিল|intricacy|জটিলতা
+profligate|লম্পট|profligacy|লাম্পট্য
+private|গোপনীয়|privacy|গোপনীয়তা
+adequate|পর্যাপ্ত|adequacy|পর্যাপ্ততা
+secret|গোপনীয়|secrecy|গোপনীয়তা
+bureaucrat|আমলা|bureaucracy|আমলাতন্ত্র|bureaucrat আসলে noun, বইয়ে এই table-এ আছে
+literate|অক্ষরজ্ঞানসম্পন্ন|literacy|সাক্ষরতা
+illiterate|নিরক্ষর|illiteracy|নিরক্ষরতা
+intimate|অন্তরঙ্গ|intimacy|অন্তরঙ্গতা
+obdurate|একগুঁয়ে|obduracy|একগুঁয়েমিতা
+accurate|নির্ভুল|accuracy|নির্ভুলতা`],
+['an',6,'+ ness','Adjective-এর শেষে ness যোগ করে noun গঠন করা হয়',`
+large|বড়ো|largeness|বিশালতা
+kind|দয়ালু|kindness|দয়া
+restless|চঞ্চল|restlessness|চঞ্চলতা
+careless|উদাসীন|carelessness|উদাসীনতা
+vague|অস্পষ্ট|vagueness|অস্পষ্টতা
+worthy|প্রশংসনীয়|worthiness|প্রশংসনীয়তা
+happy|সুখী|happiness|সুখ
+fond|আসক্ত|fondness|আসক্ততা
+appropriate|যথার্থ|appropriateness|যথার্থতা
+aware|সতর্ক|awareness|সতর্কতা
+hard|কঠিন|hardness|কাঠিন্য
+vigorous|বলিষ্ঠ|vigorousness|বলিষ্ঠতা`],
+['an',7,'+ th','কিছু কিছু Adjective-এর শেষে th যোগ করে noun গঠন করা হয় (বইয়ে "the" ছাপা আছে)',`
+true|সত্য|truth|সত্যতা
+wide|চওড়া|width|প্রশস্ত
+broad|প্রশস্ত|breadth|প্রশস্ততা
+long|লম্বা|length|লম্বা
+strong|শক্তিশালী|strength|শক্তি
+warm|উষ্ণ|warmth|উষ্ণতা
+deep|গভীর|depth|গভীরতা
+dear|মহার্ঘ|dearth|মহার্ঘতা`],
+['an',8,'ous → ity / ety','Adjective-এর শেষে ous থাকলে তার পরিবর্তে ity বা ety যোগ করে noun গঠন করা হয়',`
+curious|উৎসুক|curiosity|ঔৎসুক্য
+notorious|কুখ্যাত|notoriety|কুখ্যাতি
+hilarious|আনন্দময়|hilarity|আনন্দ
+dexterous|নিপুণ|dexterity|নিপুণতা
+ferocious|হিংস্র|ferocity|হিংস্রতা
+tenacious|নাছোড়বান্দা|tenacity|ধৈর্য
+various|ভিন্ন|variety|ভিন্নতা
+atrocious|নৃশংস|atrocity|নৃশংসতা
+magnanimous|মহানুভব|magnanimity|মহানুভবতা
+garrulous|বাচাল|garrulity|বাচালতা
+anxious|উদ্বিগ্ন|anxiety|উদ্বিগ্নতা
+prosperous|উন্নত|prosperity|উন্নতি
+audacious|স্পর্ধা|audacity|ঔদ্ধত্য
+generous|দয়ালু|generosity|দয়া`],
+['an',9,'ant / ent → cy / ce','Adjective-এর শেষে ant/nt থাকলে তার জায়গায় cy/ce যোগ করে noun গঠন করা হয়',`
+arrogant|ঔদ্ধত|arrogance|ঔদ্ধত্য
+emergent|জরুরি|emergency|জরুরি অবস্থা
+absent|অনুপস্থিত|absence|অনুপস্থিত
+ignorant|অজ্ঞ|ignorance|অজ্ঞতা
+abhorrent|ঘৃণিত|abhorrence|ঘৃণা
+independent|স্বাধীন|independence|স্বাধীনতা
+beneficent|দয়ালু|beneficence|দয়া
+urgent|জরুরি|urgency|দ্রুততা
+brilliant|মেধাবী|brilliance|মেধা
+innocent|নির্দোষ|innocence|নির্দোষিতা
+current|চলতি|currency|প্রচলন
+different|ভিন্ন|difference|ভিন্নতা
+patient|ধৈর্যশীল|patience|ধৈর্য
+repentant|অনুতপ্ত|repentance|অনুতাপ`],
+['an',10,'+ suffix','মূল Adjective-এর শেষে Suffix যোগ করে noun গঠন করা হয়',`
+brave|সাহসী|bravery|সাহসিকতা
+timid|ভীত|timidity|ভয়
+entire|সমগ্র|entirety|সমগ্রতা
+stupid|নির্বোধ|stupidity|নির্বুদ্ধিতা
+gallant|সাহসী|gallantry|সাহসিকতা
+rigid|দৃঢ়|rigidity|দৃঢ়তা
+grave|গম্ভীর|gravity|গাম্ভীর্য
+merry|আনন্দিত|merriment|আনন্দ
+just|সঠিক|justness|সঠিকতা`],
+['an',11,'ane / ain → ity / ty','Adjective-এর শেষে ane/ain থাকলে ity/ty যোগ করে noun গঠন করা হয়',`
+insane|উন্মাদ|insanity|উন্মত্ততা
+certain|নিশ্চিত|certainty|নিশ্চয়তা
+vain|গর্বিত|vanity|গর্ব
+humane|দয়ালু|humanity|মানবতা`],
+['na',1,'ce / cy → ent / ant / nt / t','Noun-এর শেষে ce/cy থাকলে তা পরিবর্তন করে ent/ant/nt/t যোগ করে adjective গঠন করা হয়',`
+obedience|আনুগত্য|obedient|অনুগত
+turbulence|গোলমাল|turbulent|গোলমেলে
+urgency|জরুরি, প্রয়োজনীয়তা|urgent|জরুরি
+beneficence|দয়া|beneficent|দয়ালু
+decency|ভদ্রতা|decent|ভদ্র
+magnificence|আড়ম্বরতা|magnificent|আড়ম্বরপূর্ণ
+abhorrence|ঘৃণা|abhorrent|ঘৃণ্য
+brilliance|ঔজ্জ্বল্য|brilliant|উজ্জ্বল
+diligence|পরিশ্রম|diligent|পরিশ্রমী
+independence|স্বাধীনতা|independent|স্বাধীন
+importance|তাৎপর্য|important|গুরুত্বপূর্ণ
+dependence|নির্ভরশীলতা|dependent|নির্ভরশীল
+absence|অনুপস্থিতি|absent|অনুপস্থিত
+intelligence|বুদ্ধিমত্তা|intelligent|বুদ্ধিমান`],
+['na',2,'+ ful','Noun-এর শেষের অক্ষর পরিবর্তন করে ful যোগ করে adjective গঠন করা হয়',`
+duty|দায়িত্ব|dutiful|দায়িত্ববান
+beauty|সৌন্দর্য|beautiful|সুন্দর
+joy|আনন্দ|joyful|আনন্দজনক
+peace|শান্তি|peaceful|শান্তিপূর্ণ
+hate|ঘৃণা|hateful|ঘৃণ্য
+colour|রং|colorful|রঙিন
+power|শক্তি|powerful|শক্তিশালী
+respect|সম্মান|respectful|সম্মানজনক
+truth|সত্য|truthful|সত্যবাদী
+fruit|ফল|fruitful|ফলদায়ক
+awe|ভয়|awful|ভয়ংকর
+success|সাফল্য|successful|সাফল্যজনক
+mourn|শোক|mournful|শোকার্ত
+glee|আনন্দানুভূতি|gleeful|আনন্দিত`],
+['na',3,'ce / c / e / t → al / tial','কিছু কিছু Noun-এর শেষে ce/c/e/t পরিবর্তন করে al/tial যোগ করে adjective গঠন করা হয়',`
+clinic|চিকিৎসা প্রতিষ্ঠান|clinical|চিকিৎসা সম্পর্কিত
+bride|নববধূ|bridal|নববধূ সম্পর্কিত
+post|ডাক|postal|ডাকসংক্রান্ত
+practice|অভ্যাস|practical|অভ্যাসগত
+element|মৌলিক উপাদান|elemental|মৌলিক
+department|বিভাগ|departmental|বিভাগীয়
+universe|বিশ্ব|universal|বিশ্বসংক্রান্ত
+sentiment|আবেগ|sentimental|আবেগপ্রবণ
+accident|দুর্ঘটনা|accidental|দুর্ঘটনাজনিত
+dent|দাঁত|dental|দাঁত সম্পর্কিত
+residence|বাসস্থান|residential|আবাসিক`],
+['va',1,'+ able','Verb-এর শেষে able যোগ করে adjective গঠন করা হয়',`
+attain|পাওয়া|attainable|পাওয়ার যোগ্য
+honour|সম্মান দেওয়া|honourable|সম্মানীয়
+avoid|এড়ানো|avoidable|এড়ানোর যোগ্য
+suit|যোগ্য হওয়া|suitable|উপযুক্ত
+comfort|আরাম দেওয়া|comfortable|আরামদায়ক
+lament|শোক করা|lamentable|শোকাবহ
+eat|খাওয়া|eatable|খাওয়ার যোগ্য
+replace|স্থানান্তর করা|replaceable|স্থানান্তরের যোগ্য
+count|গণনা করা|countable|গণনার যোগ্য
+agree|রাজি হওয়া|agreeable|সম্মত`]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=R.map(([d,n,f,t,w],gi)=>({d,n,f,t,gi,pairs:w.trim().split('\n').map((l,i)=>{const[a,abn,b,bbn,tip]=l.split('|');return{id:gi+'.'+i,gi,a,abn,b,bbn,tip}})}));
+const all=G.flatMap(g=>g.pairs);
+let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem('cow2_known')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('cow2_known',JSON.stringify([...known]))}catch(e){}};
+let cat='all';
+$('#tabs').innerHTML=[['all','সব'],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),['quiz','✎ Quiz']].map(([k,v])=>`<button data-c="${k}" class="${k==='all'?'on':''}">${v}</button>`).join('');
+function render(){
+  const q=$('#q').value.trim().toLowerCase();let h='',ch='',last='';
+  G.forEach(g=>{
+    if(cat!=='all'&&g.d!==cat)return;
+    const ps=g.pairs.filter(p=>[p.a,p.abn,p.b,p.bbn].some(x=>x.toLowerCase().includes(q)));
+    if(!ps.length)return;
+    if(g.d!==last){h+=`<h2 class="${g.d}">${CAT[g.d][0]}</h2>`;last=g.d}
+    ch+=`<a class="${g.d}" id="c${g.gi}" href="#g${g.gi}">${CAT[g.d][1]} R${g.n}</a>`;
+    h+=`<section class="${g.d}" id="g${g.gi}"><header><span class="rn">Rule-${g.n}</span><span class="f">${g.f}</span><small></small><button class="ma" data-g="${g.gi}">✓ সব</button></header><div class="t">${g.t}</div><div class="grid">${ps.map(p=>`<div class="p ${known.has(p.id)?'k':''}" data-id="${p.id}"><div class="s a"><span class="en">${p.a}</span><span class="bn">${p.abn}</span></div><div class="arr">→</div><div class="s b"><span class="en">${p.b}</span><span class="bn">${p.bbn}</span>${p.tip?`<span class="tip">💡 ${p.tip}</span>`:''}</div><button class="ok" aria-label="মুখস্থ">✓</button></div>`).join('')}</div></section>`;
+  });
+  $('#list').innerHTML=h||'<p>কিছু পাওয়া যায়নি।</p>';$('#chips').innerHTML=ch;progress();
+}
+function progress(){
+  G.forEach(g=>{
+    const s=$('#g'+g.gi);if(!s)return;
+    const n=g.pairs.filter(p=>known.has(p.id)).length,done=n===g.pairs.length;
+    s.querySelector('small').textContent=n+'/'+g.pairs.length;
+    s.classList.toggle('done',done);$('#c'+g.gi).classList.toggle('done',done);
+    s.querySelectorAll('.p').forEach(e=>e.classList.toggle('k',known.has(e.dataset.id)));
+  });
+  const n=all.filter(p=>known.has(p.id)).length;
+  $('#pt').textContent=n+' / '+all.length;$('#pb').style.width=100*n/all.length+'%';
+}
+$('#list').onclick=e=>{
+  const ma=e.target.closest('.ma'),row=e.target.closest('.p');
+  if(ma){const ps=G[ma.dataset.g].pairs,every=ps.every(p=>known.has(p.id));ps.forEach(p=>every?known.delete(p.id):known.add(p.id))}
+  else if(!row)return;
+  else if(e.target.closest('.ok')){const id=row.dataset.id;known.has(id)?known.delete(id):known.add(id)}
+  else{row.classList.toggle('rev');return}
+  save();progress();
+};
+$('#tabs').onclick=e=>{
+  const c=e.target.dataset.c;if(!c)return;
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));
+  const quiz=c==='quiz';$('#list').hidden=$('#ctl').hidden=quiz;$('#quiz').hidden=!quiz;
+  if(quiz)home();else{cat=c;render();scrollTo(0,0)}
+};
+$('#modes').onclick=e=>{
+  const m=e.target.dataset.m;if(m===undefined)return;
+  $$('#modes button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.body.className=m;$$('.rev').forEach(x=>x.classList.remove('rev'));
+};
+$('#q').oninput=render;
+
+let Q;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const label=g=>`${CAT[g.d][0]} · Rule-${g.n}: ${g.f}`;
+function home(){
+  $('#quiz').innerHTML=`<div class="box"><h2>নিজেকে যাচাই করো</h2><p>প্রতি round-এ ১০টি প্রশ্ন।</p>
+  <select id="qs"><option value="all">সব</option><option value="un">যেগুলো এখনো ✓ দিইনি</option>${Object.entries(CAT).map(([k,v])=>`<option value="${k}">শুধু ${v[0]}</option>`).join('')}</select>
+  <select id="qt"><option value="mix">মিশ্র</option><option value="b">Word → নতুন word</option><option value="a">নতুন word → আসল word</option><option value="bbn">নতুন word → বাংলা অর্থ</option><option value="rule">Word → কোন Rule</option></select><button class="on" id="go">শুরু করো</button></div>`;
+  $('#go').onclick=()=>{
+    const s=$('#qs').value,pool=all.filter(p=>s==='all'||(s==='un'?!known.has(p.id):G[p.gi].d===s));
+    if(!pool.length){$('#quiz p').textContent='এই বাছাইয়ে কোনো word বাকি নেই।';return}
+    start(mix(pool).slice(0,10),$('#qt').value);
+  };
+}
+function start(list,type){Q={list,type,i:0,score:0,miss:[]};next()}
+function next(){
+  if(Q.i===Q.list.length)return end();
+  const p=Q.list[Q.i],g=G[p.gi],t=Q.type==='mix'?mix(['b','a','bbn','rule'])[0]:Q.type;
+  const val=x=>t==='rule'?label(G[x.gi]):x[t];
+  const ans=val(p),set=new Set([ans]);
+  for(const x of mix(all.filter(x=>G[x.gi].d===g.d))){if(set.size>3)break;set.add(val(x))}
+  if(t==='rule')for(const x of mix(G)){if(set.size>3)break;set.add(label(x))}
+  const os=mix([...set]);
+  const ask={b:`${CAT[g.d][0]}: নতুন word কোনটি?`,a:'এটি কোন word থেকে তৈরি?',bbn:'এর বাংলা অর্থ কী?',rule:'কোন Rule খাটে?'}[t];
+  $('#quiz').innerHTML=`<div class="box"><small>প্রশ্ন ${Q.i+1}/${Q.list.length} · স্কোর ${Q.score}</small><p>${ask}</p><div class="qq">${t==='b'?p.a:t==='rule'?p.a+' → '+p.b:p.b}</div>${os.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="fb"></div></div>`;
+  $$('.opt').forEach(b=>b.onclick=()=>{
+    const ok=os[b.dataset.i]===ans;
+    $$('.opt').forEach(x=>{x.disabled=true;if(os[x.dataset.i]===ans)x.classList.add('right')});
+    if(ok)Q.score++;else{b.classList.add('wrong');Q.miss.push(p)}
+    $('#fb').innerHTML=`<p>${ok?'✅ ঠিক!':'❌ ভুল।'} <b>${p.a} → ${p.b}</b> (${p.abn} → ${p.bbn})</p><button class="on" id="nx">${Q.i+1<Q.list.length?'পরের প্রশ্ন':'ফলাফল দেখো'}</button>`;
+    $('#nx').onclick=()=>{Q.i++;next()};
+  });
+}
+function end(){
+  $('#quiz').innerHTML=`<div class="box"><h2>${Q.score} / ${Q.list.length}</h2>${Q.miss.map(p=>`<p><b>${p.a} → ${p.b}</b> — ${p.bbn}</p>`).join('')}${Q.miss.length?'<button id="rm">শুধু ভুলগুলো আবার করো</button>':''}<button class="on" id="again">নতুন round</button></div>`;
+  if(Q.miss.length)$('#rm').onclick=()=>start(mix(Q.miss),Q.type);
+  $('#again').onclick=home;
+}
+render();
+</script>
+</body>
+</html>
